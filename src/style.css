@@ -1732,3 +1732,52 @@ select:focus {
     padding: 22px;
   }
 }
+
+.theme-btn {
+  padding: 14px 24px;
+  border-radius: 14px;
+  border: 2px solid white;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: 0.3s ease;
+}
+
+.theme-btn:hover {
+  background: white;
+  color: #0f172a;
+  transform: translateY(-3px);
+}
+.demo-info p {
+  color: #64748b;
+}
+/* Fix invisible text in dark mode */
+body.dark .demo-info {
+  background: #0f172a;
+  color: white;
+}
+
+body.dark .demo-info p {
+  color: #cbd5e1;
+}
+
+body.dark .demo-info h2 {
+  color: #60a5fa !important;
+}
+
+body.dark .demo-card {
+  background: #0f172a;
+  color: white;
+}
+
+body.dark .demo-card input {
+  background: #1e293b;
+  color: white;
+  border-color: #334155;
+}
+
+body.dark .demo-card input::placeholder {
+  color: #94a3b8;
+}

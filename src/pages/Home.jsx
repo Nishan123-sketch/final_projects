@@ -13,6 +13,17 @@ import cssImg from '../assets/topic-css.png';
 import githubImg from '../assets/topic-github.png';
 
 function Home() {
+const [darkMode, setDarkMode] = useState(
+  localStorage.getItem("theme") === "dark"
+);
+
+useEffect(() => {
+  document.body.className = darkMode ? "dark" : "";
+  localStorage.setItem("theme", darkMode ? "dark" : "light");
+}, [darkMode]);
+
+
+
   // State values used for interactive homepage features.
   const [likes, setLikes] = useState(0);
   const [studentName, setStudentName] = useState('');
@@ -154,15 +165,23 @@ function Home() {
             <img src={reactBanner} alt="React learning portfolio banner" />
           </div>
 
-          <div className="hero-buttons">
-            <Link to="/projects" className="primary-btn">
-              View Projects
-            </Link>
+         <div className="hero-buttons">
+  <Link to="/projects" className="primary-btn">
+    View Projects
+  </Link>
 
-            <Link to="/contact" className="secondary-btn">
-              Send Feedback
-            </Link>
-          </div>
+  <Link to="/contact" className="secondary-btn">
+    Send Feedback
+  </Link>
+
+  <button
+    type="button"
+    className="theme-btn"
+    onClick={() => setDarkMode(!darkMode)}
+  >
+    {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+  </button>
+</div>
         </div>
 
         <div className="hero-right">
